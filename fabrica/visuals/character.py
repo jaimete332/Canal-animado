@@ -490,6 +490,16 @@ class Character:
     def _head(self, ctx, pose: Pose, lw):
         hx, hy = HEAD_C
         fx = pose.facing * 0.10   # desplazamiento 3/4 de los rasgos
+        if pose.extras.get("long_hair"):  # melena larga: casquete detrás de la cabeza y dos mechones hasta los hombros
+            ctx.new_path()
+            smooth_closed(ctx, [(hx, hy - 1.08), (hx + 1.1, hy - 0.62), (hx + 1.2, hy + 0.35),
+                                (hx + 0.7, hy + 0.5), (hx - 0.7, hy + 0.5), (hx - 1.2, hy + 0.35), (hx - 1.1, hy - 0.62)])
+            fill_stroke(ctx, self.p["hair"], lw)
+            for sx in (-1, 1):
+                ctx.new_path()
+                smooth_closed(ctx, [(hx + sx * 0.92, hy + 0.1), (hx + sx * 1.2, hy + 0.6), (hx + sx * 1.16, hy + 1.32),
+                                    (hx + sx * 0.92, hy + 1.58), (hx + sx * 0.62, hy + 1.32), (hx + sx * 0.66, hy + 0.7)])
+                fill_stroke(ctx, self.p["hair"], lw)
         # cuello
         rrect(ctx, -0.2, -2.42, 0.4, 0.3, 0.1)
         fill_stroke(ctx, self.p["skin_sh"], lw)
@@ -779,6 +789,30 @@ class Character:
         if pose.helmet in ("hardhat", "fedora", "police_cap", "knight", "straw_hat", "nightcap"):
             return
         wob = 0.03 * math.sin(pose.t * 5)
+        if pose.extras.get("long_hair"):  # flequillo de lado y lazo (sin el tupé de Leo)
+            ctx.new_path()
+            ctx.move_to(hx - 0.98, hy - 0.25)
+            ctx.curve_to(hx - 1.12, hy - 1.3, hx + 1.12, hy - 1.3, hx + 0.98, hy - 0.25)
+            ctx.curve_to(hx + 0.8, hy - 0.72, hx + 0.3, hy - 0.8, hx - 0.15, hy - 0.98)
+            ctx.curve_to(hx - 0.4, hy - 0.78, hx - 0.8, hy - 0.7, hx - 0.98, hy - 0.25)
+            ctx.close_path()
+            fill_stroke(ctx, self.p["hair"], lw)
+            ctx.move_to(hx - 0.55, hy - 1.05)
+            ctx.curve_to(hx - 0.2, hy - 1.22, hx + 0.2, hy - 1.22, hx + 0.5, hy - 1.05)
+            ctx.set_source_rgba(1, 1, 1, 0.4)
+            ctx.set_line_width(0.06)
+            ctx.stroke()
+            bc = pose.extras.get("bow_color", (0.93, 0.3, 0.5))
+            for sx in (-1, 1):  # lazo
+                ctx.new_path()
+                ctx.move_to(hx + 0.62, hy - 1.02)
+                ctx.line_to(hx + 0.62 + sx * 0.34, hy - 1.28)
+                ctx.line_to(hx + 0.62 + sx * 0.34, hy - 0.78)
+                ctx.close_path()
+                fill_stroke(ctx, bc, lw * 0.8)
+            circle(ctx, hx + 0.62, hy - 1.02, 0.08)
+            fill_stroke(ctx, darken(bc, 0.2), lw * 0.7)
+            return
         ctx.new_path()
         # línea del pelo alta: deja frente libre para las cejas (antes bajaba casi hasta los ojos)
         ctx.move_to(hx - 0.93, hy - 0.5)

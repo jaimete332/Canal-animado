@@ -312,7 +312,7 @@ def _npc(ctx, p, t):
     base = Pose(x=0, y=0, scale=p.get("size", 1.0), facing=p.get("facing", 1.0),
                 expression=p.get("expression", "neutral"), outfit=p.get("outfit", "mobster"),
                 helmet=p.get("hat"), extras={"mustache": p.get("mustache", False), "hair": pal["hair"],
-                                             "hat_color": col(p.get("hat_color", "#2A2630"))})
+                                             "hat_color": col(p.get("hat_color", "#2A2630")), **p.get("extras", {})})
     pose = act(p.get("action", "idle"), t + p.get("seed", 0) * 0.37, 3.0, base, {})
     if p.get("silhouette"):
         ctx.push_group()
