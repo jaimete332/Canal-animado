@@ -26,7 +26,7 @@ Usa `scripts/storykit.py` (ver `scripts/story_luna.py` como ejemplo). Estructura
 - **hook** (≤ 3 s): segunda persona, la situación ya ocurriendo, título-pregunta en pantalla.
 - **setup** (3-15 s), **development** (15-40 s), **climax** (40-55 s), **ending**: giro + pregunta
   «… Te leo en comentarios.»
-- 13-17 escenas de 2-4,5 s (8-14 palabras), 150-175 palabras (≈ 55-70 s con la voz de ElevenLabs acelerada un 12 %; ajusta `target_seconds` del vídeo a [50, 75]),
+- 13-17 escenas de 2-4,5 s (8-14 palabras), 150-175 palabras (≈ 55-70 s con la voz local de Mario a ritmo natural (≈ 3,4 palabras/s; si sale más lenta que antes ajusta `tts.voicestudio.speed`); ajusta `target_seconds` del vídeo a [50, 75]),
   o lo que indique la guía del nicho.
 - Números escritos con palabras en la narración; las cifras con dígitos, en overlays.
 - **Cada dato real en `claims` con su fuente**; lo imaginario como `fiction` (overlay «FICCIÓN» o
@@ -37,23 +37,19 @@ Usa `scripts/storykit.py` (ver `scripts/story_luna.py` como ejemplo). Estructura
   (escena, líneas de texto, etiqueta).
 - Nombres extranjeros difíciles: añádelos a `tts.lexicon` en `config.yaml`.
 
-## 2 · Voz: ElevenLabs «Mario» (obligatoria en todos los vídeos nuevos)
-Orden del usuario (2026-11-23): todos los vídeos nuevos llevan la voz **Mario** de ElevenLabs
-(`tts.eleven_connector` en `config.yaml`: voz `tomkxGQGz4b1kE0EM722`, modelo `eleven_v4`). Edge queda solo como respaldo
-de vídeos antiguos. Se genera con el conector de ElevenLabs de Claude, una toma por escena:
-1. `python3 scripts/story_<tema>.py` y `python3 scripts/voz_elevenlabs.py list <slug>`: da el texto exacto de cada escena y el
-   total de caracteres (1 carácter = 1 crédito).
-2. Carga las herramientas con ToolSearch (`mcp__ElevenLabs__account_get_usage`, `creative_generate_speech`,
-   `creative_get_flow_run_status`). Con `account_get_usage` comprueba que quedan créditos de sobra. **Si no alcanzan
-   (el plan gratuito da 10.000 al mes; un Short gasta ≈ 1.200 y un vídeo largo ≈ 16.000), NO cambies a otra voz sin
-   decirlo: avisa al usuario y pregunta.**
-3. Una llamada a `creative_generate_speech` por escena: `voice_id` y `model_id` de la config, `generations_count: 1`, y el
-   mismo `flow_id` en todas. En el plan gratuito algunas salen con «generaciones ocupadas» (no se cobran): reinténtalas
-   de una en una más tarde, nunca repitas una escena que ya arrancó.
-4. Consulta con `creative_get_flow_run_status` hasta `all_completed` y descarga cada `content_url` con `curl` a una carpeta
-   `<id_escena>.mp3` (el dominio `elevenlabsusercontent.com` debe estar en los hosts permitidos del entorno).
-5. `python3 scripts/voz_elevenlabs.py apply <slug> <carpeta>`: acelera los clips y rellena `voice_clip` en la historia.
-   `make` alinea las palabras con las pausas reales del audio. Una escena nueva o cambiada se vuelve a generar y a aplicar.
+## 2 · Voz: VoiceStudio local (MOSS-TTS-Nano) — gratis y sin créditos
+Orden del usuario (2026-12-01): la voz de los vídeos nuevos sale de **VoiceStudio** (motor MOSS-TTS-Nano, Apache-2.0,
+CPU) en lugar de ElevenLabs. Clona la voz del clip `assets/voz_referencia/mario.wav` (`tts.voicestudio` en `config.yaml`),
+así se mantiene la voz «Mario» de los vídeos anteriores. No gasta créditos ni necesita red (salvo la primera descarga).
+1. Una sola vez por contenedor: `python3 scripts/voz_voicestudio.py setup` (instala el motor en `~/.voicestudio-canal`;
+   necesita acceso a github.com, huggingface.co y download.pytorch.org; los pesos pesan ~0,4 GB).
+2. `python3 scripts/story_<tema>.py` y `python3 scripts/voz_voicestudio.py list <slug>`: texto exacto de cada escena.
+3. `python3 scripts/voz_voicestudio.py apply <slug>`: genera un `.wav` por escena (≈ 5 s por escena en CPU) en
+   `assets/voice_local/<slug>/` y rellena `voice_clip`. Re-exportar el guion borra `voice_clip`: relanza `apply` (reutiliza
+   las tomas hechas; borra el `.wav` de una escena —o usa `--force`— para rehacerla).
+4. Si el WER marca una escena como dudosa, reescribe la frase o añade el término a `tts.lexicon`.
+Para cambiar de voz basta otro clip de 5-10 s en `tts.voicestudio.reference`. ElevenLabs (`scripts/voz_elevenlabs.py`,
+conector de Claude) sigue disponible como alternativa de pago; los vídeos ya entregados conservan sus tomas.
 
 ## 3 · Previsualizar y producir
 ```bash
