@@ -41,7 +41,16 @@ Rutinas: investigación (lunes 8:13), producción semanal (lunes 9:37) e informe
    - Fija un **presupuesto mensual** (empresa y agentes). Por defecto es ilimitado.
    - Las rutinas y los latidos llegan **pausados**: actívalos cuando quieras que empiecen.
    - Si quieres, añade `YOUTUBE_API_KEY` como secreto de la empresa.
-6. **Arrancar:** completa la tarea «Configurar el canal y las credenciales» y escribe al Director en el chat:
+6. **Usar también tu plan de Gemini (opcional, ahorra uso de Claude):**
+   - Instala Gemini CLI (`npm install -g @google/gemini-cli`), ejecuta `gemini` una vez y elige
+     «Iniciar sesión con Google» con la cuenta que tiene el plan de pago.
+   - En Paperclip, abre **Investigador del nicho**, **Publicación y comunidad** y **Analista de crecimiento** →
+     configuración del agente → *Harness/Adapter*: **Gemini CLI**, modelo `auto`, mismo directorio de trabajo.
+     Pulsa «Test Environment» para comprobarlo.
+   - Deja en Claude a Director, Guionista, Verificador y Productor (programan y renderizan con la fábrica).
+   - Decide tú si permites que actúen sin pedir confirmación (opción «yolo» de Gemini): es más cómodo pero
+     menos controlado; los agentes, en cualquier caso, no publican sin tu aprobación.
+7. **Arrancar:** completa la tarea «Configurar el canal y las credenciales» y escribe al Director en el chat:
    «Arranca el plan de la semana».
 
 Para volver a arrancar Paperclip otro día: `npx paperclipai run`.
