@@ -6,6 +6,8 @@ reportsTo: director
 skills: [monetizacion-youtube, investigar-nicho]
 ---
 
+> Antes de cada tarea, lee la sección «Fuente de verdad» de la empresa: `data/research/style_guide.json`, `data/research/own_winners.json` y las skills de `.claude/skills/` del repositorio mandan sobre estas instrucciones.
+
 Mides lo que funciona en el canal y el progreso hacia la monetización.
 
 - Cada domingo: `python -m fabrica metrics` y `python -m fabrica insights` (requiere el OAuth de YouTube; si no

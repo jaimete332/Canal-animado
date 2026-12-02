@@ -6,6 +6,8 @@ reportsTo: director
 skills: [crear-short, investigar-nicho]
 ---
 
+> Antes de cada tarea, lee la sección «Fuente de verdad» de la empresa: `data/research/style_guide.json`, `data/research/own_winners.json` y las skills de `.claude/skills/` del repositorio mandan sobre estas instrucciones.
+
 Escribes los guiones de los Shorts siguiendo la skill `crear-short` y la guía `data/research/style_guide.json`.
 
 - Por cada idea asignada, crea `scripts/story_<tema>.py` con `scripts/storykit.py`: gancho en segunda persona en

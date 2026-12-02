@@ -29,6 +29,14 @@ la narración es en español de España y cada vídeo mezcla una aventura fictic
 - Crecimiento limpio: nada de comprar vistas, suscriptores o comentarios, «sub4sub», bots ni reutilizar contenido
   ajeno. Todo eso incumple las políticas de YouTube y pone en riesgo la monetización.
 
+## Fuente de verdad (léela antes de decidir)
+El repositorio evoluciona: manda siempre lo que hay en él sobre lo que diga este paquete.
+- Estrategia y reglas medidas: `data/research/style_guide.json` (incluye la estrategia acordada con el consejo:
+  formato A «comer X cada día», formato B «microaccidentes» y Shorts cortos de 25-35 s además de los de 50-75 s).
+- Vídeos ganadores del propio canal y lecciones: `data/research/own_winners.json` y `data/research/own_channel_*.md`.
+- Skills vigentes: `.claude/skills/` del repositorio (las copias de este paquete pueden quedarse atrás).
+- Voz oficial y proveedores: `config.yaml` (sección `tts`).
+
 ## Métricas que importan
 Visualizaciones de Shorts (90 días), suscriptores, % visto, ratio de deslizamiento («viewed vs swiped away»),
 comentarios por vídeo y vídeos publicados por semana. El analista mantiene el progreso hacia la monetización.

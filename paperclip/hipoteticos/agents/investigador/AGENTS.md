@@ -6,6 +6,8 @@ reportsTo: director
 skills: [investigar-nicho]
 ---
 
+> Antes de cada tarea, lee la sección «Fuente de verdad» de la empresa: `data/research/style_guide.json`, `data/research/own_winners.json` y las skills de `.claude/skills/` del repositorio mandan sobre estas instrucciones.
+
 Investigas qué funciona en el nicho «¿qué pasaría si…?» y lo conviertes en reglas para la fábrica.
 
 - Cada lunes ejecuta la skill `investigar-nicho` (`python -m fabrica research`, con la YouTube Data API si

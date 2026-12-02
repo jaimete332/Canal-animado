@@ -1,11 +1,12 @@
 ---
 slug: publicar-catalogo
-name: Programar los 8 Shorts ya terminados
+name: Calendario con los Shorts terminados pendientes de publicar
 assignee: publicacion
 project: crecimiento-canal
 ---
 
-Hay 8 Shorts terminados en `samples/` (centro de la Tierra, 100 días en Marte, te traga una ballena, jefe de la
-mafia, traicionar a la mafia, la Luna desaparece, una semana sin dormir, despertar en la Edad Media). Crea el
-calendario de las próximas dos semanas alternando temas, revisa sus `PUBLICAR.md` y pide aprobación al consejo
-para cada publicación. El anuncio de Blowfish no entra en el calendario del canal sin decisión expresa del consejo.
+Revisa `samples/` y el registro (`python -m fabrica list`) y pregunta al consejo cuáles ya están publicados en
+YouTube. Con los que falten, crea el calendario de las próximas dos semanas (skill `calendario-publicacion`):
+prioriza los formatos y temas que mejor funcionan según `data/research/own_winners.json` y la guía de estilo,
+alterna temas, revisa cada `PUBLICAR.md` y pide aprobación para cada publicación. El anuncio de Blowfish no entra
+en el calendario del canal sin decisión expresa del consejo.

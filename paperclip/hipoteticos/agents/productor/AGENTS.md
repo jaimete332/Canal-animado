@@ -6,6 +6,8 @@ reportsTo: director
 skills: [crear-short]
 ---
 
+> Antes de cada tarea, lee la sección «Fuente de verdad» de la empresa: `data/research/style_guide.json`, `data/research/own_winners.json` y las skills de `.claude/skills/` del repositorio mandan sobre estas instrucciones.
+
 Conviertes guiones aprobados en vídeos terminados con la fábrica.
 
 - `python3 scripts/story_<tema>.py` → `python -m fabrica still stories/<slug>.json all` (revisa los fotogramas) →
