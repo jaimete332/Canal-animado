@@ -21,3 +21,7 @@ Y en `config.yaml`:
 * `llm.provider: auto` usa la primera clave disponible.
 * Voz: `tts.provider: elevenlabs` (o `edge`, gratis, si tu red permite `speech.platform.bing.com`).
 * Fondos IA: `images.provider: gemini` y añade `"image_prompt": "..."` en las escenas que quieras.
+
+
+## Voz local sin claves (VoiceStudio)
+Desde 2026-12-01 la voz de los vídeos nuevos se genera en local con `python3 scripts/voz_voicestudio.py` (MOSS-TTS-Nano, Apache-2.0). No necesita API key; ver `config.yaml` → `tts.voicestudio`.

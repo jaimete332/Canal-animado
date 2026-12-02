@@ -39,10 +39,43 @@ script:
 tts:
   provider: edge            # kokoro | piper | edge | elevenlabs | openai | google
   fallback: [piper, kokoro] # si Edge no responde (sin red), se usa voz local
+  # (HISTÓRICO, 2026-11-23 → 2026-12-01) Voz «Mario» de ElevenLabs, generada con el
+  # conector de ElevenLabs de Claude (una toma por escena) y aplicada como `voice_clip`. Ver scripts/voz_elevenlabs.py
+  # y la skill crear-short. Desde 2026-12-01 la voz oficial es `voicestudio` (más abajo). `provider: edge` queda de respaldo.
+  eleven_connector:
+    voice_id: tomkxGQGz4b1kE0EM722   # Mario - Perfect Voice for Social Media Content and Narration (castellano)
+    model_id: eleven_v4
+    speed: 1.12                       # atempo sin cambiar el tono: la voz natural es más pausada que la de Edge
+  # VOZ LOCAL (VoiceStudio · MOSS-TTS-Nano, Apache-2.0): gratis, sin red ni créditos. Clona la voz del clip de
+  # referencia. Ver scripts/voz_voicestudio.py y la skill crear-short. ElevenLabs queda como respaldo opcional.
+  voicestudio:
+    engine: moss-tts-nano
+    home: ~/.voicestudio-canal                  # donde `setup` instala el motor (fuera del repositorio)
+    reference: assets/voz_referencia/mario.wav  # clip de 5-10 s cuya voz se clona
+    speed: 1.0                                  # atempo opcional sobre la toma
   lexicon:                  # pronunciación: palabra del guion -> cómo debe leerla la voz
     Buscetta: Buchetta
     Tommaso: Tomaso
     Totò: Totó
+    LeBlanc: Leblán
+    Joughin: Yóquin
+    Carpathia: Carpatia
+    Exquemelin: Exquemelín
+    Merer: Mérer
+    Lesseps: Lesseps
+    Gjermundbu: Yérmundbu
+    laugardagur: láugardagur
+    Tlatelolco: Tlatelolco
+    Cuitláhuac: Cuitláhuac
+    Gorgas: Gorgas
+    Mactán: Mactán
+    Pigafetta: Pigafeta
+    Vespasiano: Vespasiano
+    LEBLANC: Leblán
+    Carrington: Cárrington
+    Edison: Édison
+    amish: ámish
+    router: rúter
   kokoro:
     model: models/kokoro/kokoro-v1.0.onnx
     voices: models/kokoro/voices-v1.0.bin
@@ -120,6 +153,7 @@ budget:
 youtube:
   enabled: false            # requiere tu autorización (ver docs/YOUTUBE.md)
   privacy: private          # private | unlisted | public
+  timezone: Europe/Madrid   # zona horaria de las horas de `upload --at` y `schedule`
   category_id: "27"         # Education
   client_secrets: secrets/client_secret.json
   token_file: secrets/youtube_token.json
@@ -136,3 +170,22 @@ paths:
   output: output
   data: data
   stories: stories
+
+# --- Perfiles de formato (FABRICA_FORMAT=<nombre> o "format": "<nombre>" en metadata del guion) ---
+formats:
+  landscape:                # vídeos largos 16:9 para YouTube
+    video:
+      width: 1920
+      height: 1080
+      target_seconds: [600, 900]
+    subtitles:
+      size: 72
+      y_position: 0.885
+      max_words: 4
+      outline: 7
+    script:
+      max_words: 2600
+      max_scene_seconds: 9.5
+    tts:
+      edge:
+        rate: "-5%"         # narración pausada, de documental, en vídeos largos

@@ -1,0 +1,1011 @@
+{
+  "title": "¿Qué pasaría si tu novia te diera la razón todo el día?",
+  "idea": "¿Qué pasaría si tu novia te diera la razón todo el día?",
+  "slug": "novia-te-da-la-razon",
+  "category": "vida",
+  "question": "¿Aguantarías un día entero con tu pareja dándote la razón?",
+  "music_mood": "funny",
+  "scenes": [
+    {
+      "id": "q01",
+      "beat": "hook",
+      "narration": "Tu novia te da la razón todo el día.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "idle",
+          "expression": "excited"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.72,
+            "y": 0.52,
+            "text": "Tienes razón",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 4
+          }
+        ],
+        "overlays": [
+          {
+            "type": "title",
+            "lines": [
+              "¿DARTE LA RAZÓN",
+              "TODO EL DÍA?"
+            ],
+            "y": 230,
+            "size": 100
+          }
+        ],
+        "camera": {
+          "move": "punch",
+          "impacts": [
+            0.3
+          ]
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.0,
+          "gain_db": -7
+        },
+        {
+          "name": "pop",
+          "at_word": 4,
+          "gain_db": -5
+        }
+      ],
+      "transition": "cut",
+      "emphasis": [
+        "razón",
+        "todo"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q01.wav"
+    },
+    {
+      "id": "q02",
+      "beat": "setup",
+      "narration": "Desayuno: \"Tienes razón, cariño\". Qué maravilla.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "talk",
+          "expression": "happy"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.7,
+            "y": 0.52,
+            "text": "Tienes razón, cariño",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 1
+          },
+          {
+            "type": "coffee",
+            "x": 0.5,
+            "y": 0.96,
+            "scale": 0.6
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "7:00 · DESAYUNO",
+            "x": 540,
+            "y": 300,
+            "size": 64,
+            "bg": "#2B6BE8",
+            "at_word": 0
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "ding",
+          "at_word": 1
+        }
+      ],
+      "transition": "whip",
+      "emphasis": [
+        "razón",
+        "maravilla"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q02.wav"
+    },
+    {
+      "id": "q03",
+      "beat": "setup",
+      "narration": "Comida: \"Sí, lo que tú digas\". Empiezas a sudar.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "idle",
+          "expression": "worried",
+          "extras": {},
+          "sweat": 0.7
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "neutral",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.72,
+            "y": 0.52,
+            "text": "Sí, lo que tú digas",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 2
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "14:00 · COMIDA",
+            "x": 540,
+            "y": 300,
+            "size": 64,
+            "bg": "#2B6BE8",
+            "at_word": 0
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "tick",
+          "at_word": 2
+        }
+      ],
+      "transition": "slide",
+      "emphasis": [
+        "digas",
+        "sudar"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q03.wav"
+    },
+    {
+      "id": "q04",
+      "beat": "development",
+      "narration": "Para probarla, dices que el sábado va después del lunes.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "talk",
+          "expression": "smug"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "neutral",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.36,
+            "y": 0.5,
+            "text": "El sábado va después del lunes",
+            "size": 50,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 5
+          }
+        ],
+        "overlays": [],
+        "camera": {
+          "move": "static"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "pop",
+          "at_word": 5
+        }
+      ],
+      "transition": "whip",
+      "emphasis": [
+        "sábado",
+        "lunes"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q04.wav"
+    },
+    {
+      "id": "q05",
+      "beat": "development",
+      "narration": "\"Tienes razón\". Ahora sí que te asustas.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "shock",
+          "expression": "shock"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy_closed",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.72,
+            "y": 0.52,
+            "text": "Tienes razón",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 0
+          }
+        ],
+        "overlays": [],
+        "camera": {
+          "move": "punch",
+          "impacts": [
+            "w3"
+          ]
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "hit",
+          "at_word": 3,
+          "gain_db": -5
+        }
+      ],
+      "transition": "flash",
+      "emphasis": [
+        "asustas"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q05.wav"
+    },
+    {
+      "id": "q06",
+      "beat": "development",
+      "narration": "Cena: dices que la piña en la pizza es arte. \"Tienes razón\".",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "idle",
+          "expression": "scared",
+          "sweat": 1.0
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.36,
+            "y": 0.34,
+            "text": "La piña en la pizza es arte",
+            "size": 48,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 2
+          },
+          {
+            "type": "speech",
+            "x": 0.72,
+            "y": 0.52,
+            "text": "Tienes razón",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 9
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "21:00 · CENA",
+            "x": 540,
+            "y": 240,
+            "size": 64,
+            "bg": "#2B6BE8",
+            "at_word": 0
+          }
+        ],
+        "camera": {
+          "move": "static"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "pop",
+          "at_word": 2
+        },
+        {
+          "name": "hit",
+          "at_word": 9,
+          "gain_db": -6
+        }
+      ],
+      "transition": "whip",
+      "emphasis": [
+        "piña",
+        "razón"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q06.wav"
+    },
+    {
+      "id": "q07",
+      "beat": "development",
+      "narration": "Piensas: ¿está enfadada? ¿He olvidado algo?",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.5,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "think",
+          "expression": "worried",
+          "sweat": 1.0
+        },
+        "props": [
+          {
+            "type": "question",
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.1,
+            "at_word": 2
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "¿ESTARÁ ENFADADA?",
+            "x": 540,
+            "y": 300,
+            "size": 64,
+            "bg": "#E8392F",
+            "at_word": 2
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "tick",
+          "at_word": 2
+        }
+      ],
+      "transition": "slide",
+      "emphasis": [
+        "enfadada",
+        "olvidado"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q07.wav"
+    },
+    {
+      "id": "q08",
+      "beat": "climax",
+      "narration": "El psicólogo John Gottman grabó a parejas resolviendo un desacuerdo.",
+      "visual": {
+        "background": {
+          "type": "burst",
+          "c1": "#6B4FD8",
+          "c2": "#9A86F0"
+        },
+        "character": {
+          "visible": false
+        },
+        "props": [
+          {
+            "type": "magnifier",
+            "x": 0.5,
+            "y": 0.66,
+            "scale": 1.3,
+            "view": "bubbles",
+            "enter": "pop"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "JOHN GOTTMAN",
+            "x": 540,
+            "y": 300,
+            "size": 64,
+            "bg": "#1B1B3A",
+            "at_word": 3
+          },
+          {
+            "type": "fact",
+            "text": "En su «Love Lab» grabó a parejas intentando resolver un desacuerdo",
+            "at_word": 5,
+            "y": 560
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [
+        {
+          "text": "El psicólogo John Gottman grabó a parejas resolviendo un desacuerdo en su laboratorio y clasificó cada interacción como positiva o negativa",
+          "kind": "fact",
+          "source": "The Gottman Institute; CNBC (2022)"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at_word": 3
+        }
+      ],
+      "transition": "zoom",
+      "emphasis": [
+        "Gottman"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q08.wav"
+    },
+    {
+      "id": "q09",
+      "beat": "climax",
+      "narration": "Las que mejor iban años después: al menos cinco gestos positivos por cada negativo.",
+      "visual": {
+        "background": {
+          "type": "burst",
+          "c1": "#6B4FD8",
+          "c2": "#9A86F0"
+        },
+        "character": {
+          "visible": false
+        },
+        "props": [
+          {
+            "type": "heart",
+            "x": 0.5,
+            "y": 0.7,
+            "scale": 0.9,
+            "bpm": 90
+          }
+        ],
+        "overlays": [
+          {
+            "type": "counter",
+            "from": 0,
+            "to": 5,
+            "prefix": "≥ ",
+            "suffix": " : 1",
+            "at_word": 8,
+            "over": 0.8,
+            "y": 330,
+            "size": 170,
+            "sub": "GESTOS POSITIVOS POR CADA NEGATIVO"
+          }
+        ],
+        "camera": {
+          "move": "punch",
+          "impacts": [
+            "w8"
+          ]
+        }
+      },
+      "claims": [
+        {
+          "text": "Las parejas que mantuvieron al menos cinco interacciones positivas por cada negativa durante el conflicto les iba mejor años después (resultado de los propios investigadores, sin réplicas independientes)",
+          "kind": "fact",
+          "source": "The Gottman Institute; Psychology Today («Marriage Math», 2004)"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at_word": 8
+        }
+      ],
+      "transition": "whip",
+      "emphasis": [
+        "cinco",
+        "positivos"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q09.wav"
+    },
+    {
+      "id": "q10",
+      "beat": "climax",
+      "narration": "Es decir: hasta las parejas que van bien tienen sus roces.",
+      "visual": {
+        "background": {
+          "type": "living_room"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "talk",
+          "expression": "smug"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "UN POQUITO DE ROCE ES NORMAL",
+            "x": 540,
+            "y": 300,
+            "size": 56,
+            "bg": "#1B1B3A",
+            "at_word": 4
+          }
+        ],
+        "camera": {
+          "move": "static"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "pop",
+          "at_word": 4
+        }
+      ],
+      "transition": "slide",
+      "emphasis": [
+        "roces"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q10.wav"
+    },
+    {
+      "id": "q11",
+      "beat": "climax",
+      "narration": "Hasta los chatbots tienden a darte la razón para agradar: se llama adulación.",
+      "visual": {
+        "background": {
+          "type": "burst",
+          "c1": "#6B4FD8",
+          "c2": "#9A86F0"
+        },
+        "character": {
+          "visible": false
+        },
+        "props": [
+          {
+            "type": "smartphone",
+            "x": 0.5,
+            "y": 0.78,
+            "scale": 1.3,
+            "enter": "pop"
+          },
+          {
+            "type": "speech",
+            "x": 0.5,
+            "y": 0.36,
+            "text": "¡Tienes toda la razón!",
+            "size": 56,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 5
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "ADULACIÓN",
+            "x": 540,
+            "y": 240,
+            "size": 64,
+            "bg": "#E8392F",
+            "at_word": 11
+          },
+          {
+            "type": "fact",
+            "text": "Estudio de Anthropic (2023): los asistentes de IA a veces dicen lo que el usuario quiere oír",
+            "at_word": 5,
+            "y": 560
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [
+        {
+          "text": "Un estudio de Anthropic (2023) halló que los asistentes de IA actuales muestran adulación: tienden a coincidir con las opiniones del usuario aunque no sean las más correctas",
+          "kind": "fact",
+          "source": "Anthropic, «Towards Understanding Sycophancy in Language Models» (arXiv 2310.13548)"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sparkle",
+          "at_word": 11
+        }
+      ],
+      "transition": "whip",
+      "emphasis": [
+        "chatbots",
+        "adulación"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q11.wav"
+    },
+    {
+      "id": "q12",
+      "beat": "ending",
+      "narration": "Por la noche te rindes: \"Por favor, llévame la contraria\".",
+      "visual": {
+        "background": {
+          "type": "bedroom"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "talk",
+          "expression": "worried",
+          "sweat": 1.0
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "neutral",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.36,
+            "y": 0.38,
+            "text": "Por favor, llévame la contraria",
+            "size": 46,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 6
+          }
+        ],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "23:30 · TE RINDES",
+            "x": 540,
+            "y": 240,
+            "size": 64,
+            "bg": "#2B6BE8",
+            "at_word": 0
+          }
+        ],
+        "camera": {
+          "move": "push_in"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "tick",
+          "at_word": 6
+        }
+      ],
+      "transition": "slide",
+      "emphasis": [
+        "rindes",
+        "contraria"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q12.wav"
+    },
+    {
+      "id": "q13",
+      "beat": "ending",
+      "narration": "Ella sonríe y responde: \"Tienes razón\".",
+      "visual": {
+        "background": {
+          "type": "bedroom"
+        },
+        "character": {
+          "x": 0.3,
+          "y": 0.9,
+          "scale": 1.35,
+          "action": "shock",
+          "expression": "dizzy"
+        },
+        "props": [
+          {
+            "type": "npc",
+            "outfit": "plain",
+            "hair": "#3B2316",
+            "shirt": "#E86A9A",
+            "x": 0.74,
+            "y": 0.9,
+            "size": 1.35,
+            "expression": "happy_closed",
+            "facing": -1,
+            "extras": {
+              "long_hair": true
+            },
+            "enter": "none"
+          },
+          {
+            "type": "speech",
+            "x": 0.72,
+            "y": 0.52,
+            "text": "Tienes razón",
+            "size": 54,
+            "tail": 0,
+            "enter": "none",
+            "at_word": 4
+          }
+        ],
+        "overlays": [],
+        "camera": {
+          "move": "punch",
+          "impacts": [
+            "w4"
+          ]
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "boom",
+          "at_word": 4,
+          "gain_db": -6
+        }
+      ],
+      "transition": "flash",
+      "emphasis": [
+        "Tienes",
+        "razón"
+      ],
+      "pause_after": 0.06,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q13.wav"
+    },
+    {
+      "id": "q14",
+      "beat": "ending",
+      "narration": "¿Tú aguantarías un día así? Te leo en comentarios.",
+      "visual": {
+        "background": {
+          "type": "burst",
+          "c1": "#E86A9A",
+          "c2": "#F4A3C0"
+        },
+        "character": {
+          "x": 0.5,
+          "y": 0.78,
+          "scale": 1.35,
+          "action": "talk",
+          "expression": "excited",
+          "actions": [
+            [
+              "w6",
+              "point_down"
+            ]
+          ]
+        },
+        "props": [],
+        "overlays": [
+          {
+            "type": "label",
+            "text": "COMENTA ABAJO",
+            "x": 540,
+            "y": 330,
+            "size": 70,
+            "at_word": 6,
+            "arrow": "down"
+          }
+        ],
+        "camera": {
+          "move": "zoom_burst"
+        }
+      },
+      "claims": [],
+      "sfx": [
+        {
+          "name": "ding",
+          "at_word": 6
+        }
+      ],
+      "transition": "zoom",
+      "emphasis": [],
+      "pause_after": 0.3,
+      "voice_clip": "assets/voice_eleven/novia-te-da-la-razon/q14.wav"
+    }
+  ],
+  "metadata": {
+    "title": "¿Qué pasaría si tu novia te diera la razón todo el día? 😳💬",
+    "hashtags": [
+      "#quepasariasi",
+      "#pareja",
+      "#humor",
+      "#curiosidades",
+      "#shorts"
+    ],
+    "tags": [
+      "qué pasaría si",
+      "novia te da la razón",
+      "pareja",
+      "humor de pareja",
+      "john gottman",
+      "adulación",
+      "curiosidades",
+      "psicología",
+      "animación",
+      "hipotéticos"
+    ],
+    "pinned_comment": "¿Aguantarías un día entero así? 😳💬👇",
+    "description": "Tu novia te da la razón en todo durante un día entero. ¿Sería el mejor día de tu vida o el más raro? 💬\n\nLeo lo prueba: del «tienes razón, cariño» del desayuno a suplicar que le lleve la contraria por la noche.\n\n🧪 DATOS REALES DEL VÍDEO\n• El psicólogo John Gottman grabó en su laboratorio a parejas intentando resolver un desacuerdo y clasificó cada interacción como positiva o negativa.\n• Las parejas que mantuvieron al menos cinco interacciones positivas por cada negativa durante el conflicto les iba mejor años después. Es un resultado de los propios investigadores, sin réplicas independientes: una pauta, no una regla exacta.\n• Un estudio de Anthropic (2023) halló que los asistentes de IA muestran «adulación»: tienden a coincidir con las opiniones del usuario.\n\n😄 Es humor ligero: cada pareja es distinta y la broma va por la paranoia de él, no de ella.\n\n📚 Fuentes: The Gottman Institute («La proporción mágica»); CNBC (2022); Psychology Today («Marriage Math», 2004); Anthropic, «Towards Understanding Sycophancy in Language Models» (arXiv 2310.13548).\n\n💬 ¿Aguantarías un día así? Te leo en comentarios.\n🔔 Suscríbete a Hipotéticos para más «¿qué pasaría si…?».\n\nMúsica y efectos de sonido originales del canal. Voz sintética.\n\n#quepasariasi #pareja #humor #curiosidades #shorts",
+    "target_seconds": [
+      38,
+      55
+    ],
+    "thumbnail": {
+      "scene": "q05",
+      "t": 1.6,
+      "lines": [
+        "¿DARTE LA RAZÓN",
+        "TODO EL DÍA?"
+      ],
+      "badge": "¡TIENES RAZÓN!",
+      "badge_pos": [
+        540,
+        1640
+      ],
+      "y": 240,
+      "crop_y": 0.5,
+      "h_shift": 0,
+      "h_scale": 0.9
+    }
+  }
+}

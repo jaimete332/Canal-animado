@@ -10,7 +10,7 @@ from dataclasses import dataclass, field, replace
 
 import cairo
 
-from .draw import (INK, OUT, PAL, circle, clamp, col, darken, ellipse, fill_stroke, lerp, lighten,
+from .draw import (INK, OUT, PAL, circle, clamp, col, darken, ellipse, fill_stroke, lerp, lighten, mix,
                    limb, noise1, rrect, saved, smooth_closed)
 
 U_ARM1, U_ARM2 = 0.62, 0.58
@@ -80,6 +80,19 @@ class Character:
 
     # ------------------------------------------------------------------
     def draw(self, ctx: cairo.Context, pose: Pose) -> None:
+        """`extras["tint"]` = cantidad 0..1 de piel anaranjada (carotenemia); `tint_color` cambia el tono (p. ej. verde)."""
+        tint = float(pose.extras.get("tint", 0) or 0)
+        if not tint:
+            return self._draw(ctx, pose)
+        target = pose.extras.get("tint_color", (1.0, 0.58, 0.12))
+        old = (self.p["skin"], self.p["skin_sh"])
+        self.p["skin"], self.p["skin_sh"] = mix(old[0], target, 0.8 * tint), mix(old[1], darken(target, 0.1), 0.8 * tint)
+        try:
+            self._draw(ctx, pose)
+        finally:
+            self.p["skin"], self.p["skin_sh"] = old
+
+    def _draw(self, ctx: cairo.Context, pose: Pose) -> None:
         u = 100 * pose.scale
         with saved(ctx):
             ctx.translate(pose.x, pose.y)
@@ -131,6 +144,14 @@ class Character:
                     "shoe": (0.35, 0.24, 0.15)},
         "knight": {"sleeve": (0.72, 0.75, 0.8), "torso": (0.72, 0.75, 0.8), "pants": (0.62, 0.65, 0.7),
                    "shoe": (0.5, 0.52, 0.56)},
+        "linen": {"sleeve": (0.96, 0.93, 0.84), "torso": (0.96, 0.93, 0.84), "pants": (0.93, 0.88, 0.74),
+                  "shoe": (0.62, 0.45, 0.28)},
+        "toga": {"sleeve": (0.98, 0.97, 0.93), "torso": (0.98, 0.97, 0.93), "pants": (0.98, 0.97, 0.93),
+                 "shoe": (0.55, 0.36, 0.2)},
+        "sailor": {"sleeve": (0.95, 0.95, 0.97), "torso": (0.17, 0.25, 0.48), "pants": (0.86, 0.8, 0.66),
+                   "shoe": (0.2, 0.15, 0.12)},
+        "victorian": {"sleeve": (0.3, 0.26, 0.24), "torso": (0.3, 0.26, 0.24), "pants": (0.42, 0.38, 0.33),
+                      "shoe": (0.15, 0.12, 0.1)},
         "judge": {"sleeve": (0.1, 0.1, 0.12), "torso": (0.1, 0.1, 0.12), "pants": (0.1, 0.1, 0.12),
                   "shoe": (0.1, 0.1, 0.12)},
     }
@@ -469,6 +490,16 @@ class Character:
     def _head(self, ctx, pose: Pose, lw):
         hx, hy = HEAD_C
         fx = pose.facing * 0.10   # desplazamiento 3/4 de los rasgos
+        if pose.extras.get("long_hair"):  # melena larga: casquete detrás de la cabeza y dos mechones hasta los hombros
+            ctx.new_path()
+            smooth_closed(ctx, [(hx, hy - 1.08), (hx + 1.1, hy - 0.62), (hx + 1.2, hy + 0.35),
+                                (hx + 0.7, hy + 0.5), (hx - 0.7, hy + 0.5), (hx - 1.2, hy + 0.35), (hx - 1.1, hy - 0.62)])
+            fill_stroke(ctx, self.p["hair"], lw)
+            for sx in (-1, 1):
+                ctx.new_path()
+                smooth_closed(ctx, [(hx + sx * 0.92, hy + 0.1), (hx + sx * 1.2, hy + 0.6), (hx + sx * 1.16, hy + 1.32),
+                                    (hx + sx * 0.92, hy + 1.58), (hx + sx * 0.62, hy + 1.32), (hx + sx * 0.66, hy + 0.7)])
+                fill_stroke(ctx, self.p["hair"], lw)
         # cuello
         rrect(ctx, -0.2, -2.42, 0.4, 0.3, 0.1)
         fill_stroke(ctx, self.p["skin_sh"], lw)
@@ -490,7 +521,15 @@ class Character:
                                 (hx, hy + 0.95 + 1.3 * b), (hx + 0.6, hy + 0.75 + 0.6 * b),
                                 (hx + 0.8, hy + 0.3), (hx + 0.4, hy + 0.55), (hx, hy + 0.62),
                                 (hx - 0.4, hy + 0.55)])
-            fill_stroke(ctx, lighten((0.55, 0.55, 0.6), 0.35 * b), lw)
+            if pose.extras.get("beard_color") == "hair":  # barba pelirroja que crece (días sin afeitar)
+                c = mix(self.p["hair"], self.p["hair_sh"], 0.5)
+                if b < 0.35:  # barba de pocos días: sombra sin contorno
+                    ctx.set_source_rgba(*c, 0.35 + 1.5 * b)
+                    ctx.fill()
+                else:
+                    fill_stroke(ctx, c, lw)
+            else:
+                fill_stroke(ctx, lighten((0.55, 0.55, 0.6), 0.35 * b), lw)
         # pelo (tupé característico)
         self._hair(ctx, pose, lw)
         # mejillas
@@ -512,6 +551,49 @@ class Character:
                 ctx.arc(hx + 0.38 * s_ + fx, hy + 0.02, 0.2, 0.25 * math.pi, 0.75 * math.pi)
                 ctx.set_source_rgba(0.45, 0.3, 0.55, 0.75 * pose.extras["eyebags"])
                 ctx.set_line_width(0.08)
+                ctx.stroke()
+        if pose.extras.get("frost"):  # frío extremo: piel azulada y escarcha en el pelo
+            fr = float(pose.extras["frost"])
+            ctx.new_path()
+            smooth_closed(ctx, [(hx, hy - 0.98), (hx + 0.86, hy - 0.62), (hx + 1.0, hy + 0.12),
+                                (hx + 0.72, hy + 0.74), (hx, hy + 0.9), (hx - 0.72, hy + 0.74),
+                                (hx - 1.0, hy + 0.12), (hx - 0.86, hy - 0.62)])
+            ctx.set_source_rgba(0.55, 0.75, 1.0, 0.2 * fr)
+            ctx.fill()
+            for k in range(6):
+                x0 = hx - 0.7 + k * 0.28
+                ctx.new_path()
+                ctx.move_to(x0 - 0.06, hy - 0.72)
+                ctx.line_to(x0 + 0.06, hy - 0.72)
+                ctx.line_to(x0, hy - 0.72 + 0.22 * fr)
+                ctx.close_path()
+                ctx.set_source_rgba(0.9, 0.97, 1, 0.95)
+                ctx.fill()
+        if pose.extras.get("swell"):  # hinchazón (ebullismo): mejillas abultadas
+            sw = float(pose.extras["swell"])
+            for s_ in (-1, 1):
+                ellipse(ctx, hx + 0.62 * s_ + fx, hy + 0.36, 0.22 + 0.12 * sw, 0.16 + 0.1 * sw)
+                ctx.set_source_rgba(1.0, 0.6, 0.6, 0.55)
+                ctx.fill()
+        if pose.extras.get("mask"):  # mascarilla FFP2 sobre nariz y boca
+            mc = pose.extras.get("mask_color", (0.96, 0.97, 0.98))
+            ctx.new_path()
+            ctx.move_to(hx - 0.62 + fx, hy + 0.06)
+            ctx.curve_to(hx - 0.2 + fx, hy - 0.08, hx + 0.2 + fx, hy - 0.08, hx + 0.62 + fx, hy + 0.06)
+            ctx.curve_to(hx + 0.66 + fx, hy + 0.45, hx + 0.35 + fx, hy + 0.78, hx + fx, hy + 0.82)
+            ctx.curve_to(hx - 0.35 + fx, hy + 0.78, hx - 0.66 + fx, hy + 0.45, hx - 0.62 + fx, hy + 0.06)
+            ctx.close_path()
+            fill_stroke(ctx, mc, lw * 0.8)
+            ctx.move_to(hx + fx, hy - 0.04)
+            ctx.line_to(hx + fx, hy + 0.8)
+            ctx.set_source_rgba(*INK, 0.35)
+            ctx.set_line_width(0.04)
+            ctx.stroke()
+            for s_ in (-1, 1):
+                ctx.move_to(hx + 0.62 * s_ + fx, hy + 0.12)
+                ctx.line_to(hx + 0.98 * s_, hy + 0.02)
+                ctx.set_source_rgb(*INK)
+                ctx.set_line_width(0.05)
                 ctx.stroke()
         if pose.extras.get("mustache"):
             for sd in (-1, 1):
@@ -707,14 +789,39 @@ class Character:
         if pose.helmet in ("hardhat", "fedora", "police_cap", "knight", "straw_hat", "nightcap"):
             return
         wob = 0.03 * math.sin(pose.t * 5)
+        if pose.extras.get("long_hair"):  # flequillo de lado y lazo (sin el tupé de Leo)
+            ctx.new_path()
+            ctx.move_to(hx - 0.98, hy - 0.25)
+            ctx.curve_to(hx - 1.12, hy - 1.3, hx + 1.12, hy - 1.3, hx + 0.98, hy - 0.25)
+            ctx.curve_to(hx + 0.8, hy - 0.72, hx + 0.3, hy - 0.8, hx - 0.15, hy - 0.98)
+            ctx.curve_to(hx - 0.4, hy - 0.78, hx - 0.8, hy - 0.7, hx - 0.98, hy - 0.25)
+            ctx.close_path()
+            fill_stroke(ctx, self.p["hair"], lw)
+            ctx.move_to(hx - 0.55, hy - 1.05)
+            ctx.curve_to(hx - 0.2, hy - 1.22, hx + 0.2, hy - 1.22, hx + 0.5, hy - 1.05)
+            ctx.set_source_rgba(1, 1, 1, 0.4)
+            ctx.set_line_width(0.06)
+            ctx.stroke()
+            bc = pose.extras.get("bow_color", (0.93, 0.3, 0.5))
+            for sx in (-1, 1):  # lazo
+                ctx.new_path()
+                ctx.move_to(hx + 0.62, hy - 1.02)
+                ctx.line_to(hx + 0.62 + sx * 0.34, hy - 1.28)
+                ctx.line_to(hx + 0.62 + sx * 0.34, hy - 0.78)
+                ctx.close_path()
+                fill_stroke(ctx, bc, lw * 0.8)
+            circle(ctx, hx + 0.62, hy - 1.02, 0.08)
+            fill_stroke(ctx, darken(bc, 0.2), lw * 0.7)
+            return
         ctx.new_path()
-        ctx.move_to(hx - 0.92, hy - 0.42)
+        # línea del pelo alta: deja frente libre para las cejas (antes bajaba casi hasta los ojos)
+        ctx.move_to(hx - 0.93, hy - 0.5)
         ctx.curve_to(hx - 1.0, hy - 1.05, hx - 0.4, hy - 1.18, hx - 0.1, hy - 1.05)
         ctx.curve_to(hx - 0.2, hy - 1.5 + wob, hx + 0.35, hy - 1.62 + wob, hx + 0.62, hy - 1.38 + wob)
         ctx.curve_to(hx + 0.42, hy - 1.32, hx + 0.38, hy - 1.18, hx + 0.48, hy - 1.08)
-        ctx.curve_to(hx + 0.75, hy - 1.18, hx + 1.0, hy - 0.9, hx + 0.94, hy - 0.42)
-        ctx.curve_to(hx + 0.7, hy - 0.72, hx + 0.3, hy - 0.66, hx + 0.12, hy - 0.8)
-        ctx.curve_to(hx - 0.1, hy - 0.6, hx - 0.6, hy - 0.62, hx - 0.92, hy - 0.42)
+        ctx.curve_to(hx + 0.75, hy - 1.18, hx + 1.0, hy - 0.9, hx + 0.95, hy - 0.5)
+        ctx.curve_to(hx + 0.72, hy - 0.86, hx + 0.32, hy - 0.84, hx + 0.12, hy - 0.94)
+        ctx.curve_to(hx - 0.1, hy - 0.8, hx - 0.6, hy - 0.84, hx - 0.93, hy - 0.5)
         ctx.close_path()
         fill_stroke(ctx, self.p["hair"], lw)
         ctx.move_to(hx + 0.05, hy - 1.18)
@@ -778,18 +885,22 @@ class Character:
             "dizzy": (0.12, -0.2), "laugh": (0.12, 0.0), "happy_closed": (0.1, 0.0), "tired": (0.0, -0.15),
         }.get(ex, (0.05, 0.0))
         raise_, tilt = brow
+        # anclaje: justo encima del ojo (antes, a altura fija: con sorpresa se metían en el flequillo)
+        eye_top = hy - 0.18 - (0.34 if big else 0.30)
         for s in (-1, 1):
             cx = hx + 0.38 * s + fx
-            y0 = hy - 0.6 - raise_
-            ctx.move_to(cx - 0.2 * s - 0.0, y0 + (tilt * 0.12 if s == -1 else tilt * 0.12) * (1))
+            y0 = eye_top - 0.08 - 0.22 * raise_
             inner_y = y0 + tilt * 0.12
             outer_y = y0 - tilt * 0.08
             ctx.new_path()
             ctx.move_to(cx + 0.2 * s, outer_y)
             ctx.curve_to(cx + 0.05 * s, outer_y - 0.08, cx - 0.1 * s, inner_y - 0.05, cx - 0.2 * s, inner_y)
-            ctx.set_source_rgb(*darken(self.p["hair"], 0.55))
-            ctx.set_line_width(0.11)
+            ctx.set_source_rgb(*INK)  # contorno fino para que se lean sobre el pelo
+            ctx.set_line_width(0.15)
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.stroke_preserve()
+            ctx.set_source_rgb(*darken(self.p["hair"], 0.6))
+            ctx.set_line_width(0.1)
             ctx.stroke()
 
     def _mouth(self, ctx, pose: Pose, lw, fx):
@@ -804,35 +915,48 @@ class Character:
                     "laugh": 0.2, "excited": 0.14}.get(ex, 0.0)
             h = max(base, 0.05 + 0.3 * o)
             w = 0.3 if ex in ("surprised", "scared", "shock", "wow") else 0.36 + 0.06 * o
-            if ex in ("happy", "excited", "laugh", "smug", "determined", "neutral", "hot", "happy_closed"):
-                # boca en D (sonriente hablando)
-                ctx.new_path()
-                ctx.move_to(mx - w, my - 0.05)
-                ctx.curve_to(mx - w * 0.6, my - 0.1, mx + w * 0.6, my - 0.1, mx + w, my - 0.05)
-                ctx.curve_to(mx + w * 0.9, my + h * 1.5, mx - w * 0.9, my + h * 1.5, mx - w, my - 0.05)
-                ctx.close_path()
+            d_shape = ex in ("happy", "excited", "laugh", "smug", "determined", "neutral", "hot", "happy_closed")
+            if d_shape:
+                h = min(h, 0.24)  # que no se salga por la barbilla (está en hy + 0.9)
             else:
-                ellipse(ctx, mx, my + h * 0.4, w * 0.75, h)
-            fill_stroke(ctx, (0.45, 0.08, 0.15), lw)
-            with saved(ctx):
-                if ex in ("happy", "excited", "laugh", "smug", "determined", "neutral", "hot", "happy_closed"):
-                    ctx.new_path()
+                h = min(h, 0.24 if ex in ("shock", "scared") else 0.2)
+            oy = my + 0.1  # centro de la boca ovalada: entre la nariz (hy + 0.26) y la barbilla
+
+            def shape():
+                ctx.new_path()
+                if d_shape:  # boca en D (sonriente hablando)
                     ctx.move_to(mx - w, my - 0.05)
                     ctx.curve_to(mx - w * 0.6, my - 0.1, mx + w * 0.6, my - 0.1, mx + w, my - 0.05)
                     ctx.curve_to(mx + w * 0.9, my + h * 1.5, mx - w * 0.9, my + h * 1.5, mx - w, my - 0.05)
                     ctx.close_path()
                 else:
-                    ellipse(ctx, mx, my + h * 0.4, w * 0.75, h)
+                    ellipse(ctx, mx, oy, w * 0.72, h)
+
+            shape()
+            ctx.set_source_rgb(0.45, 0.08, 0.15)
+            ctx.fill()
+            with saved(ctx):
+                shape()
                 ctx.clip()
-                # dientes y lengua
-                rrect(ctx, mx - w, my - 0.12, 2 * w, 0.1, 0.03)
+                # dientes de arriba (fila corta con separación) y lengua al fondo
+                top = (my - 0.09) if d_shape else (oy - h)
+                tw = w * (1.7 if d_shape else 1.2)
+                rrect(ctx, mx - tw / 2, top - 0.02, tw, 0.1 if d_shape else 0.12, 0.03)
                 ctx.set_source_rgb(1, 1, 1)
                 ctx.fill()
-                ellipse(ctx, mx + 0.04, my + h * 1.1, w * 0.6, h * 0.55)
+                ctx.move_to(mx, top - 0.02)
+                ctx.line_to(mx, top + (0.08 if d_shape else 0.1))
+                ctx.set_source_rgba(0.75, 0.75, 0.8, 1)
+                ctx.set_line_width(0.02)
+                ctx.stroke()
+                ty = (my + h * 1.15) if d_shape else (oy + h * 0.72)
+                ellipse(ctx, mx + 0.02, ty, w * (0.55 if d_shape else 0.45), h * 0.5)
                 ctx.set_source_rgb(1.0, 0.45, 0.5)
                 ctx.fill()
-                if ex == "hot":
-                    pass
+            shape()
+            ctx.set_source_rgb(*INK)
+            ctx.set_line_width(lw)
+            ctx.stroke()
         else:
             ctx.new_path()
             if ex in ("worried", "scared", "tired", "dizzy"):
