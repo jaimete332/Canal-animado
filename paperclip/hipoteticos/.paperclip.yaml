@@ -1,0 +1,18 @@
+schema: paperclip/v1
+# Los agentes usan el ejecutor por defecto de Paperclip con Claude; el modelo y el directorio de trabajo
+# (clon local de jaimete332/canal-animado) se eligen en la ficha de cada agente tras importar.
+agents:
+  director: {inputs: &inputs {env: {YOUTUBE_API_KEY: {kind: secret, requirement: optional, default: ""}}}}
+  investigador: {inputs: *inputs}
+  guionista: {inputs: *inputs}
+  verificador: {inputs: *inputs}
+  productor: {inputs: *inputs}
+  publicacion: {inputs: *inputs}
+  analista: {inputs: *inputs}
+routines:
+  produccion-semanal:
+    triggers: [{kind: schedule, cronExpression: "37 9 * * 1", timezone: Europe/Madrid}]
+  investigacion-semanal:
+    triggers: [{kind: schedule, cronExpression: "13 8 * * 1", timezone: Europe/Madrid}]
+  informe-semanal:
+    triggers: [{kind: schedule, cronExpression: "47 19 * * 0", timezone: Europe/Madrid}]
